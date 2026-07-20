@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Personal Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- the banner at the top, text comes from my env variable -->
+  <header id="greeting" class="greeting">Loading...</header>
+
+  <main class="container">
+  
+
+    <!-- this is the profile card -->
+    <section class="profile-card">
+      <div id="badge-stripe" class="badge-stripe"></div>
+      <div id="avatar" class="avatar">?</div>
+      <h2 id="display-name">Your Name</h2>
+      <p id="display-email">your@email.com</p>
+    </section>
+
+
+    <!-- form that has to be used to update the profile card -->
+    <section class="panel">
+      <h2>Edit Profile</h2>
+      <form id="profile-form">
+        <input id="profile-name" type="text" placeholder="Name" />
+        <input id="profile-email" type="email" placeholder="Email" />
+        <input id="profile-color" type="text" placeholder="Favorite color (e.g. teal)" />
+        <button type="submit">Update</button>
+      </form>
+    </section>
+
+    <!-- tasks section, this is used for the api -->
+    <section class="panel">
+      <h2>My Tasks</h2>
+
+      <!-- shows while the tasks are loading -->
+      <p id="loading" class="loading">Loading tasks...</p>
+
+      <!-- shows if something goes wrong -->
+      <p id="error" class="error"></p>
+
+      <!-- the cards get added here by my javascript -->
+      <div id="items" class="items-grid"></div>
+
+      <!-- form to add a new task -->
+      <form id="item-form" class="item-form">
+        <input id="item-name" type="text" placeholder="Task name" />
+        <input id="item-note" type="text" placeholder="Note (optional)" />
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="dashboard_project.js"></script>
+</body>
+</html>

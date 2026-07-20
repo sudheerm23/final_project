@@ -1,0 +1,152 @@
+/* public/style.css - styling for my dashboard */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f2f4f8;
+  color: #222;
+}
+
+/* banner at the top, text comes from my env variable */
+.greeting {
+  background: #2b6777;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* main layout wrapper */
+.container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 20px;
+}
+
+/* profile card that looks like an id badge */
+.profile-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* colored stripe at the top of the badge */
+.badge-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: #2b6777;
+}
+
+/* round avatar with the first letter of the name */
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #2b6777;
+  color: white;
+  font-size: 2rem;
+  line-height: 70px;
+  margin: 12px auto;
+}
+
+/* white box i reuse for the forms and the tasks */
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* inputs and buttons */
+form input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+form button {
+  background: #2b6777;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+/* button changes color on hover */
+form button:hover {
+  background: #1f4c58;
+}
+
+/* grid of task cards, columns adjust to the screen size */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.item-card {
+  background: #f7f9fb;
+  border: 1px solid #e0e4ea;
+  border-radius: 8px;
+  padding: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* cards lift up a little on hover */
+.item-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.item-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+
+.item-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* loading text */
+.loading {
+  color: #2b6777;
+  font-style: italic;
+}
+
+/* error box, hidden until theres an error */
+.error {
+  display: none;
+  color: #b00020;
+  background: #fde8e8;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* shrink things a bit on phones */
+@media (max-width: 500px) {
+  .greeting {
+    font-size: 1rem;
+  }
+}
